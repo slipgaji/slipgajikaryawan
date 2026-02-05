@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Login Slip Gaji</title>
+</head>
+<body>
+
+<h2>Login Karyawan</h2>
+
+<label>Username</label><br>
+<input type="text" id="username"><br><br>
+
+<label>Password</label><br>
+<input type="password" id="password"><br><br>
+
+<button onclick="login()">Login</button>
+
+<script>
+function login() {
+  var u = document.getElementById("username").value;
+  var p = document.getElementById("password").value;
+
+  // DATA LOGIN 11 KARYAWAN
+  var users = {
+    "NABILA KHAIRUNNISA": "KRY01@2026",
+    "SANDY AGUSTINO": "KRY02@2026",
+    "MUHAMMAD WARDHANA": "KRY02@2026",
+    "ELSA ARDI FIANI": "KRY02@2026",
+    "PUTRI MAHARANI": "KRY02@2026",
+  };
+
+  if (users[u] === p) {
+    localStorage.setItem("user", u);
+    window.location.href = "dashboard.html";
+  } else {
+    alert("Username atau password salah");
+  }
+}
+</script>
+
+</body>
+</html>
